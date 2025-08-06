@@ -1,103 +1,110 @@
-import Image from "next/image";
+'use client'
+
+import React from 'react'
+
+import WithPhoneMockup from '@/components/blocks/heros/with-phone-mockup'
+import { FeaturesSectionBentoGrid } from '@/components/blocks/feature-sections/bento-grid'
+import { TestimonialsMarqueeGrid } from '@/components/blocks/testimonials/testimonials-marquee-grid'
+import { StatsWithNumberTicker } from '@/components/blocks/stats/stats-with-number-ticker'
+import SimpleCenteredWithGradient from '@/components/blocks/ctas/simple-centered-with-gradient'
+import { FrequentlyAskedQuestionsAccordion } from '@/components/blocks/faqs/faqs-with-accordion'
+import { SimpleFooterWithFourGrids } from '@/components/blocks/footers/simple-footer-with-four-grids'
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="relative">
+      {/* Enhanced Orchids-Inspired Design System */}
+      <style jsx global>{`
+        :root {
+          /* Primary orchids.app inspired colors */
+          --color-accent: #6366f1;
+          --color-accent-dark: #4f46e5;
+          --color-surface: #ffffff;
+          --color-surface-soft: #f8fafc;
+          --color-surface-muted: #f1f5f9;
+          
+          /* Backgrounds - subtle gradients */
+          --color-background: linear-gradient(to bottom right, #ffffff 0%, #f8fafc 100%);
+          --color-background-soft: linear-gradient(to bottom, #f8fafc 0%, #f1f5f9 100%);
+          
+          /* Text colors */
+          --color-foreground: #0f172a;
+          --color-foreground-secondary: #475569;
+          --color-foreground-tertiary: #94a3b8;
+          
+          /* Border colors */
+          --color-border: #e2e8f0;
+          --color-border-light: #f1f5f9;
+          
+          /* Shadow colors */
+          --color-shadow: 0 0 0 1px rgba(99, 102, 241, 0.05), 0 1px 2px 0 rgba(15, 23, 42, 0.08);
+          --color-shadow-lg: 0 0 0 1px rgba(99, 102, 241, 0.1), 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.06);
+        }
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        .dark {
+          --color-accent: #818cf8;
+          --color-accent-dark: #6366f1;
+          --color-surface: #1e293b;
+          --color-surface-soft: #0f172a;
+          --color-surface-muted: #334155;
+          
+          --color-background: linear-gradient(to bottom right, #0f172a 0%, #1e293b 100%);
+          --color-background-soft: linear-gradient(to bottom, #0f172a 0%, #1e293b 100%);
+          
+          --color-foreground: #f8fafc;
+          --color-foreground-secondary: #cbd5e1;
+          --color-foreground-tertiary: #64748b;
+          
+          --color-border: #334155;
+          --color-border-light: #475569;
+          
+          --color-shadow: 0 0 0 1px rgba(99, 102, 241, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+          --color-shadow-lg: 0 0 0 1px rgba(99, 102, 241, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Smooth animations */
+        * {
+          transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+          transition-timing-function: ease-in-out;
+          transition-duration: 300ms;
+        }
+
+        /* Soft focus styles */
+        :focus-visible {
+          outline: none;
+          box-shadow: 0 0 0 2px var(--color-accent), 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Beautiful scrollbar */
+        ::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+          background: var(--color-border-light);
+          border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+          background: var(--color-accent);
+          border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+          background: var(--color-accent-dark);
+        }
+      `}</style>
+      
+      <main style={{ background: 'var(--color-background)' }}>
+        <WithPhoneMockup />
+        <FeaturesSectionBentoGrid />
+        <TestimonialsMarqueeGrid />
+        <StatsWithNumberTicker />
+        <SimpleCenteredWithGradient />
+        <FrequentlyAskedQuestionsAccordion />
+        <SimpleFooterWithFourGrids />
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
-  );
+  )
 }
